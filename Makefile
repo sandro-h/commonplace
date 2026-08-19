@@ -2,7 +2,7 @@ VENV_BIN=$(shell [ -d venv/bin ] && echo 'venv/bin' || echo 'venv/Scripts')
 PIP=${VENV_BIN}/pip
 PYTEST=${VENV_BIN}/pytest
 PYLINT=${VENV_BIN}/pylint
-BASE_VERSION=0.5.0
+BASE_VERSION=0.6.0
 BUILD_NUMBER=0
 VERSION=${BASE_VERSION}.${BUILD_NUMBER}
 
@@ -34,7 +34,7 @@ lint: python-lint
 
 .PHONY: start-test-server
 start-test-server:
-	cd core/test_server && npm run serve
+	(kill $(shell lsof -i :3000 -t) || true) && cd core/test_server && npm run serve
 
 ###################################################################
 # VSCode extension
