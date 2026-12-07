@@ -1,11 +1,13 @@
 import { addDays, endOfDay, isValid, parse, setDay, startOfDay } from 'date-fns'
 import { LineIterator, LineIteratorImpl, StringLineIterator } from './LineIterator'
 import {
-    Category, createTodos, getNow, Line, Moment, MomentDateTime, ParseConfig, Recurrence, RecurrenceType,
+    Category, createTodos, FileReference, getNow, Line, Moment, MomentDateTime, ParseConfig, Recurrence, RecurrenceType,
     RecurrenceWithoutDocPos,
-    RecurringMoment, SingleMoment, Todos, WorkState
+    RecurringMoment, ReferenceResolveConfig, SingleMoment, Todos, WithDocPosition, WorkState
 } from './models'
-import { epochWeek, each } from './util'
+import { epochWeek, each, walkMoments } from './util'
+import path from 'path'
+import * as fs from 'fs';
 
 interface ParseState {
     config: ParseConfig
@@ -27,6 +29,10 @@ export function parseMomentsLines(lineIter: LineIterator, config: ParseConfig): 
         parseLine(line, state)
     }
     return state.todos
+}
+
+export function resolveFileReferences(moments: Moment[], refConfig: ReferenceResolveConfig, parseConfig: ParseConfig) {
+    moments.forEach(mom => resolveMomentFileReferences(mom, refConfig, parseConfig));
 }
 
 function nextLine(lineIter: LineIterator): Line | null {
@@ -139,7 +145,8 @@ function parseMomentLine(line: Line, lineContent: string, config: ParseConfig): 
     }
     mom.workState = state;
 
-    [mom.priority, lineContent] = parsePriority(lineContent, config)
+    [mom.priority, lineContent] = parsePriority(lineContent, config);
+    [mom.fileReferences, lineContent] = parseFileReferences(line, lineContent, config);
 
     mom.name = lineContent
     mom.comments = []
@@ -480,10 +487,10 @@ function parseTimeSuffix(lineContent: string, config: ParseConfig): [MomentDateT
     return [momTime, lineContent.slice(0, spacePos)]
 }
 
-function finalizeDocPos(date: MomentDateTime | null, line: Line, offsetDelta: number) {
-    if (date) {
-        date.docPos.lineNum = line.lineNum
-        date.docPos.offset += line.offset + offsetDelta
+function finalizeDocPos(element: WithDocPosition | null, line: Line, offsetDelta: number) {
+    if (element) {
+        element.docPos.lineNum = line.lineNum
+        element.docPos.offset += line.offset + offsetDelta
     }
 }
 
@@ -494,6 +501,35 @@ function parseStateMark(lineContent: string, config: ParseConfig): [WorkState | 
     }
     const leftover = lineContent.slice(match.index + match[0].length + 1).trim()
     return [config.stateMarks[match[1]] ?? WorkState.NEW, leftover]
+}
+
+function parseFileReferences(line: Line, lineContent: string, config: ParseConfig): [FileReference[], string] {
+    // TODO: support more than one file reference
+    const trimmed = lineContent.trim()
+    const atPos = trimmed.lastIndexOf('@')
+    if (atPos < 0) {
+        return [[], lineContent]
+    }
+
+    const untrimmedRefPos = line.content.lastIndexOf('@') + 1
+    const possibleRef = trimmed.slice(atPos + 1);
+    const match = possibleRef.match(config.fileReferencePattern)
+    if (!match) {
+        return [[], lineContent]
+    }
+
+    const fileRef = {
+        filename: match[0],
+        docPos: {
+            lineNum: -1,
+            offset: 0,
+            length: possibleRef.length
+        }
+    }
+    finalizeDocPos(fileRef, line, untrimmedRefPos)
+
+    const leftover = lineContent.slice(0, atPos).trim()
+    return [[fileRef], leftover]
 }
 
 function parseCommentsAndSubMoments(mom: Moment, state: ParseState, indent: number) {
@@ -549,6 +585,20 @@ function parseSubLine(mom: Moment, line: Line, lineContent: string, indent: numb
                 length: lineContent.length
             }
         })
+}
+
+function resolveMomentFileReferences(mom: Moment, refConfig: ReferenceResolveConfig, parseConfig: ParseConfig) {
+    mom.fileReferences.forEach(fileRef => {
+        const fileRefPath = path.join(refConfig.fileReferenceBaseDir, fileRef.filename)
+        if (fs.existsSync(fileRefPath)) {
+            const refContent = fs.readFileSync(fileRefPath).toString()
+            const refTodos = parseMomentsString(refContent, parseConfig)
+            for (const refMom of walkMoments(refTodos.moments)) {
+                refMom.originFile = fileRefPath
+            }
+            mom.subMoments.unshift(...refTodos.moments)
+        }
+    })
 }
 
 function parseDate(content: string, config: ParseConfig): Date | null {

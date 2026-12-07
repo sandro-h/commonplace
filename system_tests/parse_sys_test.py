@@ -1,11 +1,15 @@
-import json
 import os
-import re
 
 import pytest
 from system_tests.models import Category, DocPosition
 
-from system_tests.sys_test_util import (TESTDATA_DIR, dataclass_to_dict, dedent, request_parse)
+from system_tests.sys_test_util import (
+    TESTDATA_DIR,
+    dataclass_to_dict,
+    dedent,
+    normalize_result,
+    request_parse,
+)
 
 
 @pytest.mark.parametrize(
@@ -73,7 +77,9 @@ def test_parse_mark(content, expected_match):
              a cat! [red]
             ------------------
             """,
-            Category(name="a cat", priority=1, color="red", doc_pos=DocPosition(1, 19, 13)),
+            Category(
+                name="a cat", priority=1, color="red", doc_pos=DocPosition(1, 19, 13)
+            ),
         ),
     ],
 )
@@ -87,19 +93,75 @@ def test_parse_category(content, expected_category):
     assert category == dataclass_to_dict(expected_category)
 
 
+def test_parse_file_ref_regular():
+    # When
+    result = request_parse("[] foobar @my_ref.txt")
+    moments = result["moments"]
+    moment = moments[0] if moments else None
+
+    # Then
+    assert moment["name"] == "foobar"
+    assert moment["fileReferences"][0]["filename"] == "my_ref.txt"
+
+
+def test_parse_file_ref_with_date_and_prio():
+    # When
+    result = request_parse("[] foobar @my_ref.txt! (24.12.26)")
+    moments = result["moments"]
+    moment = moments[0] if moments else None
+
+    # Then
+    assert moment["name"] == "foobar"
+    assert "start" in moment
+    assert "end" in moment
+    assert moment["priority"] == 1
+    assert moment["fileReferences"][0]["filename"] == "my_ref.txt"
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        ("[] foobar"),
+        ("[] foo @middle.txt bar"),
+        ("[] foobar @other_ext.mp4"),
+        ("[] foobar @randomtext"),
+    ],
+)
+def test_parse_file_ref_no_match(content):
+    # When
+    result = request_parse(content)
+    moments = result["moments"]
+    moment = moments[0] if moments else None
+
+    # Then
+    assert len(moment["fileReferences"]) == 0
+
+
 @pytest.mark.golden_test("testdata/parse.golden.yml")
 def test_full_parse(golden):
     # Given
-    with open(os.path.join(TESTDATA_DIR, golden["input"]["todo_file"]), "r", encoding="utf8") as file:
+    with open(
+        os.path.join(TESTDATA_DIR, golden["input"]["todo_file"]), "r", encoding="utf8"
+    ) as file:
         todo = file.read()
 
     # When
     data = request_parse(todo)
-    pretty_data = json.dumps(data, indent=2, sort_keys=True)
 
     # Then
-    assert remove_timezone_offset(pretty_data) == golden.out["output"]
+    assert normalize_result(data) == golden.out["output"]
 
 
-def remove_timezone_offset(result):
-    return re.sub(r"\+\d{2}:\d{2}", "", result)
+@pytest.mark.golden_test("testdata/resolve_file_refs.golden.yml")
+def test_resolve_file_refs(golden):
+    # Given
+    with open(
+        os.path.join(TESTDATA_DIR, golden["input"]["todo_file"]), "r", encoding="utf8"
+    ) as file:
+        todo = file.read()
+
+    # When
+    data = request_parse(todo, resolve_file_references=True)
+
+    # Then
+    assert normalize_result(data) == golden.out["output"]

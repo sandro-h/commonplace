@@ -28,6 +28,11 @@ export interface ParseConfig {
     monthlyPattern: RegExp
     yearlyPattern: RegExp
     fixedTime: Date | null
+    fileReferencePattern: RegExp
+}
+
+export interface ReferenceResolveConfig {
+    fileReferenceBaseDir: string
 }
 
 export function getNow(config: ParseConfig): Date {
@@ -58,7 +63,8 @@ export function createParseConfig(): ParseConfig {
         nWeeklyPattern: /every (2nd|3rd|4th) (monday|tuesday|wednesday|thursday|friday|saturday|sunday)/i,
         monthlyPattern: /every (\d{1,2})\.?$/i,
         yearlyPattern: /every (\d{1,2})\.(\d{1,2})\.?$/i,
-        fixedTime: null
+        fixedTime: null,
+        fileReferencePattern: /^[-_a-zA-Z0-9]+\.txt$/,
     }
 
     return { ...defaultConfig }
@@ -77,6 +83,10 @@ export interface DocPosition {
     length: number
 }
 
+export interface WithDocPosition {
+    docPos: DocPosition
+}
+
 export interface Category {
     name: string
     docPos: DocPosition
@@ -86,6 +96,11 @@ export interface Category {
 
 export interface Comment {
     content: string
+    docPos: DocPosition
+}
+
+export interface FileReference {
+    filename: string
     docPos: DocPosition
 }
 
@@ -102,7 +117,9 @@ export interface Moment {
     priority: number
     category: Category | null
     timeOfDay: MomentDateTime | null
+    fileReferences: FileReference[]
     docPos: DocPosition
+    originFile: string | null
 }
 
 export interface SingleMoment extends Moment {
@@ -159,6 +176,7 @@ export interface Instance {
     end: Date
     endsInRange: boolean
     recurring: boolean
+    originFile: string | null
     originDocPos: DocPosition
     timeOfDay: Date | null
     priority: number
@@ -201,7 +219,7 @@ export interface CalendarEntry {
     color: string | null
 }
 
-export type PreviewMoment = Pick<Moment, 'name' | 'workState' | 'docPos'>
+export type PreviewMoment = Pick<Moment, 'name' | 'workState' | 'originFile' | 'docPos'>
 
 export type PreviewInstance = Omit<Instance, 'subInstances'>
 

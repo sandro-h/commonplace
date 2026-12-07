@@ -66,6 +66,7 @@ function createInstance(moment: Moment, instStart: Date, instEnd: Date, endsInRa
         category: moment.category,
         done: moment.workState === WorkState.DONE,
         workState: moment.workState,
+        originFile: moment.originFile,
         originDocPos: moment.docPos,
         subInstances: []
     }

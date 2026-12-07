@@ -51,3 +51,16 @@ export function listFromIterator<T>(iter: Iterator<T>): T[] {
     }
     return res
 }
+
+export function* walkMoments(moms: Moment[]): Generator<Moment> {
+    for (const mom of moms) {
+        yield mom
+        for (const sub of walkMoments(mom.subMoments)) {
+            yield sub
+        }
+    }
+}
+
+export function normalizeForFilename(momentName: string): string {
+    return momentName.toLowerCase().replace(/[^a-z0-9]/ig, '_').replace(/_+/, '_')
+}

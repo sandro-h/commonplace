@@ -1,5 +1,5 @@
 import * as vscode from 'vscode'
-import { cleanTodos, trashTodos } from './libfacade'
+import { cleanTodos, trashTodos, moveMomentToFileReference } from './libfacade'
 import { showSearchPick } from './search'
 
 const INDENT_PATTERN = /(^|\r?\n)(\s+)/
@@ -28,6 +28,22 @@ async function handleTrash() {
     catch (err) {
         logError(err);
         vscode.window.showErrorMessage(`Failed to trash done todos: ${err}`)
+    }
+}
+
+async function handleMoveToFileReference() {
+    try {
+        if (vscode.window.activeTextEditor) {
+            const fileRefUri = await moveMomentToFileReference(vscode.window.activeTextEditor.document)
+
+            if (fileRefUri) {
+                await vscode.window.showTextDocument(fileRefUri)
+            }
+        }
+    }
+    catch (err) {
+        logError(err);
+        vscode.window.showErrorMessage(`Failed to move to file reference: ${err}`)
     }
 }
 
@@ -64,4 +80,5 @@ export function activate(context: vscode.ExtensionContext) {
     context.subscriptions.push(vscode.commands.registerCommand('commonplace.trash', handleTrash))
     context.subscriptions.push(vscode.commands.registerCommand('commonplace.copy', handleCopyWithoutIndent))
     context.subscriptions.push(vscode.commands.registerCommand('commonplace.search', showSearchPick))
+    context.subscriptions.push(vscode.commands.registerCommand('commonplace.moveToFileReference', handleMoveToFileReference))
 }
