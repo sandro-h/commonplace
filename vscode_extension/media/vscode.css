@@ -112,6 +112,10 @@ textarea::placeholder {
 	background-color: rgb(226, 143, 65);
 }
 
+.moment-cell.overdue {
+	background-color: rgb(226, 65, 65);
+}
+
 .fc-today {
 	background-color: rgba(0, 255, 34, 0.1) !important;
 }
@@ -163,4 +167,11 @@ textarea::placeholder {
 .fc-day-grid-event>.fc-content {
 	white-space: normal !important;
 	overflow: hidden;
+}
+
+#refresh-btn {
+	float: right;
+	font-size: 1.2em;
+	font-weight: bold;
+	cursor: pointer;
 }

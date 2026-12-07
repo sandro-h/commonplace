@@ -1,0 +1,218 @@
+input:
+  todo_file: test_ref_todo.txt
+output: |-
+  {
+    "categories": [],
+    "moments": [
+      {
+        "comments": [],
+        "doc_pos": {
+          "length": 31,
+          "line_num": 0,
+          "offset": 0
+        },
+        "end": null,
+        "fileReferences": [
+          {
+            "doc_pos": {
+              "length": 19,
+              "line_num": 0,
+              "offset": 12
+            },
+            "filename": "test_other_todo.txt"
+          }
+        ],
+        "name": "foo bar",
+        "priority": 0,
+        "start": null,
+        "sub_moments": [
+          {
+            "comments": [
+              {
+                "content": "comments",
+                "doc_pos": {
+                  "length": 8,
+                  "line_num": 1,
+                  "offset": 21
+                }
+              }
+            ],
+            "doc_pos": {
+              "length": 16,
+              "line_num": 0,
+              "offset": 0
+            },
+            "end": null,
+            "fileReferences": [],
+            "name": "foo sub todo1",
+            "originFile": "testdata/test_other_todo.txt",
+            "priority": 0,
+            "start": null,
+            "sub_moments": [
+              {
+                "comments": [],
+                "doc_pos": {
+                  "length": 21,
+                  "line_num": 2,
+                  "offset": 30
+                },
+                "end": {
+                  "doc_pos": {
+                    "length": 7,
+                    "line_num": 2,
+                    "offset": 43
+                  },
+                  "dt": "2021-04-17T23:59:59.999999"
+                },
+                "fileReferences": [],
+                "name": "more",
+                "originFile": "testdata/test_other_todo.txt",
+                "priority": 0,
+                "start": {
+                  "doc_pos": {
+                    "length": 7,
+                    "line_num": 2,
+                    "offset": 43
+                  },
+                  "dt": "2021-04-17T00:00:00"
+                },
+                "sub_moments": [],
+                "time_of_day": null,
+                "work_state": "new"
+              }
+            ],
+            "time_of_day": null,
+            "work_state": "new"
+          },
+          {
+            "comments": [],
+            "doc_pos": {
+              "length": 26,
+              "line_num": 4,
+              "offset": 53
+            },
+            "end": {
+              "doc_pos": {
+                "length": 7,
+                "line_num": 4,
+                "offset": 71
+              },
+              "dt": "2021-04-18T23:59:59.999999"
+            },
+            "fileReferences": [],
+            "name": "foo sub todo2",
+            "originFile": "testdata/test_other_todo.txt",
+            "priority": 0,
+            "start": {
+              "doc_pos": {
+                "length": 7,
+                "line_num": 4,
+                "offset": 71
+              },
+              "dt": "2021-04-18T00:00:00"
+            },
+            "sub_moments": [
+              {
+                "comments": [],
+                "doc_pos": {
+                  "length": 16,
+                  "line_num": 5,
+                  "offset": 80
+                },
+                "end": null,
+                "fileReferences": [],
+                "name": "more more",
+                "originFile": "testdata/test_other_todo.txt",
+                "priority": 0,
+                "start": null,
+                "sub_moments": [],
+                "time_of_day": null,
+                "work_state": "new"
+              }
+            ],
+            "time_of_day": null,
+            "work_state": "new"
+          }
+        ],
+        "time_of_day": null,
+        "work_state": "new"
+      },
+      {
+        "comments": [],
+        "doc_pos": {
+          "length": 29,
+          "line_num": 1,
+          "offset": 32
+        },
+        "end": null,
+        "fileReferences": [
+          {
+            "doc_pos": {
+              "length": 20,
+              "line_num": 1,
+              "offset": 41
+            },
+            "filename": "test_other_todo2.txt"
+          }
+        ],
+        "name": "fizz",
+        "priority": 0,
+        "start": null,
+        "sub_moments": [
+          {
+            "comments": [],
+            "doc_pos": {
+              "length": 16,
+              "line_num": 0,
+              "offset": 0
+            },
+            "end": null,
+            "fileReferences": [],
+            "name": "fizz sub todo",
+            "originFile": "testdata/test_other_todo2.txt",
+            "priority": 0,
+            "start": null,
+            "sub_moments": [
+              {
+                "comments": [],
+                "doc_pos": {
+                  "length": 24,
+                  "line_num": 1,
+                  "offset": 17
+                },
+                "end": null,
+                "fileReferences": [],
+                "name": "fizz sub sub todo",
+                "originFile": "testdata/test_other_todo2.txt",
+                "priority": 0,
+                "start": null,
+                "sub_moments": [],
+                "time_of_day": null,
+                "work_state": "new"
+              }
+            ],
+            "time_of_day": null,
+            "work_state": "new"
+          },
+          {
+            "comments": [],
+            "doc_pos": {
+              "length": 26,
+              "line_num": 2,
+              "offset": 62
+            },
+            "end": null,
+            "fileReferences": [],
+            "name": "some other sub todo",
+            "priority": 0,
+            "start": null,
+            "sub_moments": [],
+            "time_of_day": null,
+            "work_state": "new"
+          }
+        ],
+        "time_of_day": null,
+        "work_state": "new"
+      }
+    ]
+  }

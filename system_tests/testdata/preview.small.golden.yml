@@ -2,360 +2,360 @@ input:
   todo_file: small_preview_todo.txt
 output: |-
   {
+    "calendar": [
+      {
+        "color": "",
+        "end": "2021-04-18",
+        "start": "2021-04-17",
+        "title": "has now children/child now"
+      },
+      {
+        "color": "",
+        "end": "2021-04-18",
+        "start": "2021-04-12",
+        "title": "has now children/has sub now children/sub child now"
+      },
+      {
+        "color": "red",
+        "end": "2021-04-18",
+        "start": "2021-04-17",
+        "title": "is now and has now children"
+      },
+      {
+        "color": "red",
+        "end": "2021-04-18",
+        "start": "2021-04-17",
+        "title": "is now and has now children/child now"
+      }
+    ],
+    "overdue": [
+      {
+        "category": {
+          "color": "red",
+          "docPos": {
+            "length": 11,
+            "lineNum": 13,
+            "offset": 193
+          },
+          "name": "LeDog",
+          "priority": 0
+        },
+        "done": false,
+        "end": "2020-11-09T23:59:59.999",
+        "endsInRange": true,
+        "name": "has overdue children/overdue child",
+        "originDocPos": {
+          "length": 31,
+          "lineNum": 23,
+          "offset": 357
+        },
+        "priority": 0,
+        "recurring": false,
+        "start": "2020-04-17T00:00:00.000",
+        "timeOfDay": null,
+        "workState": "new"
+      },
+      {
+        "category": {
+          "color": "red",
+          "docPos": {
+            "length": 11,
+            "lineNum": 13,
+            "offset": 193
+          },
+          "name": "LeDog",
+          "priority": 0
+        },
+        "done": false,
+        "end": "2021-03-10T23:59:59.999",
+        "endsInRange": true,
+        "name": "overdue",
+        "originDocPos": {
+          "length": 20,
+          "lineNum": 20,
+          "offset": 311
+        },
+        "priority": 0,
+        "recurring": false,
+        "start": "2021-03-10T00:00:00.000",
+        "timeOfDay": null,
+        "workState": "new"
+      }
+    ],
     "overview": {
       "categories": [
         {
-          "name": "_none",
           "moments": [
             {
-              "name": "foo",
-              "workState": "new",
               "docPos": {
+                "length": 6,
                 "lineNum": 0,
-                "offset": 0,
-                "length": 6
-              }
+                "offset": 0
+              },
+              "name": "foo",
+              "workState": "new"
             }
-          ]
+          ],
+          "name": "_none"
         },
         {
-          "name": "LeCat",
           "moments": [
             {
-              "name": "has now children",
-              "workState": "new",
               "docPos": {
+                "length": 19,
                 "lineNum": 6,
-                "offset": 45,
-                "length": 19
-              }
+                "offset": 45
+              },
+              "name": "has now children",
+              "workState": "new"
             }
-          ]
+          ],
+          "name": "LeCat"
         },
         {
-          "name": "LeDog",
           "moments": [
             {
-              "name": "is now and has now children",
-              "workState": "new",
               "docPos": {
+                "length": 40,
                 "lineNum": 16,
-                "offset": 221,
-                "length": 40
-              }
+                "offset": 221
+              },
+              "name": "is now and has now children",
+              "workState": "new"
             },
             {
-              "name": "overdue",
-              "workState": "new",
               "docPos": {
+                "length": 20,
                 "lineNum": 20,
-                "offset": 311,
-                "length": 20
-              }
+                "offset": 311
+              },
+              "name": "overdue",
+              "workState": "new"
             },
             {
-              "name": "has overdue children",
-              "workState": "new",
               "docPos": {
+                "length": 23,
                 "lineNum": 22,
-                "offset": 333,
-                "length": 23
-              }
+                "offset": 333
+              },
+              "name": "has overdue children",
+              "workState": "new"
             }
-          ]
+          ],
+          "name": "LeDog"
         }
       ]
     },
     "today": [
       {
+        "category": {
+          "color": "",
+          "docPos": {
+            "length": 5,
+            "lineNum": 3,
+            "offset": 23
+          },
+          "name": "LeCat",
+          "priority": 0
+        },
+        "done": false,
+        "end": "2021-04-17T23:59:59.999",
+        "endsInRange": true,
         "name": "has now children/child now",
-        "start": "2021-04-17T00:00:00.000",
-        "end": "2021-04-17T23:59:59.999",
-        "endsInRange": true,
-        "recurring": false,
-        "timeOfDay": null,
-        "priority": 0,
-        "category": {
-          "name": "LeCat",
-          "color": "",
-          "priority": 0,
-          "docPos": {
-            "lineNum": 3,
-            "offset": 23,
-            "length": 5
-          }
-        },
-        "done": false,
-        "workState": "new",
         "originDocPos": {
+          "length": 26,
           "lineNum": 8,
-          "offset": 86,
-          "length": 26
-        }
+          "offset": 86
+        },
+        "priority": 0,
+        "recurring": false,
+        "start": "2021-04-17T00:00:00.000",
+        "timeOfDay": null,
+        "workState": "new"
       },
       {
-        "name": "has now children/has sub now children/sub child now",
-        "start": "2021-04-17T00:00:00.000",
-        "end": "2021-04-17T23:59:59.999",
-        "endsInRange": true,
-        "recurring": false,
-        "timeOfDay": null,
-        "priority": 0,
         "category": {
-          "name": "LeCat",
           "color": "",
-          "priority": 0,
           "docPos": {
+            "length": 5,
             "lineNum": 3,
-            "offset": 23,
-            "length": 5
-          }
+            "offset": 23
+          },
+          "name": "LeCat",
+          "priority": 0
         },
         "done": false,
-        "workState": "new",
+        "end": "2021-04-17T23:59:59.999",
+        "endsInRange": true,
+        "name": "has now children/has sub now children/sub child now",
         "originDocPos": {
+          "length": 35,
           "lineNum": 10,
-          "offset": 141,
-          "length": 35
-        }
+          "offset": 141
+        },
+        "priority": 0,
+        "recurring": false,
+        "start": "2021-04-17T00:00:00.000",
+        "timeOfDay": null,
+        "workState": "new"
       },
       {
+        "category": {
+          "color": "red",
+          "docPos": {
+            "length": 11,
+            "lineNum": 13,
+            "offset": 193
+          },
+          "name": "LeDog",
+          "priority": 0
+        },
+        "done": false,
+        "end": "2021-04-17T23:59:59.999",
+        "endsInRange": true,
         "name": "is now and has now children",
-        "start": "2021-04-17T00:00:00.000",
-        "end": "2021-04-17T23:59:59.999",
-        "endsInRange": true,
-        "recurring": false,
-        "timeOfDay": null,
-        "priority": 0,
-        "category": {
-          "name": "LeDog",
-          "color": "red",
-          "priority": 0,
-          "docPos": {
-            "lineNum": 13,
-            "offset": 193,
-            "length": 11
-          }
-        },
-        "done": false,
-        "workState": "new",
         "originDocPos": {
+          "length": 40,
           "lineNum": 16,
-          "offset": 221,
-          "length": 40
-        }
+          "offset": 221
+        },
+        "priority": 0,
+        "recurring": false,
+        "start": "2021-04-17T00:00:00.000",
+        "timeOfDay": null,
+        "workState": "new"
       },
       {
-        "name": "is now and has now children/child now",
-        "start": "2021-04-17T00:00:00.000",
-        "end": "2021-04-17T23:59:59.999",
-        "endsInRange": true,
-        "recurring": false,
-        "timeOfDay": null,
-        "priority": 0,
         "category": {
-          "name": "LeDog",
           "color": "red",
-          "priority": 0,
           "docPos": {
+            "length": 11,
             "lineNum": 13,
-            "offset": 193,
-            "length": 11
-          }
+            "offset": 193
+          },
+          "name": "LeDog",
+          "priority": 0
         },
         "done": false,
-        "workState": "new",
+        "end": "2021-04-17T23:59:59.999",
+        "endsInRange": true,
+        "name": "is now and has now children/child now",
         "originDocPos": {
+          "length": 26,
           "lineNum": 17,
-          "offset": 262,
-          "length": 26
-        }
+          "offset": 262
+        },
+        "priority": 0,
+        "recurring": false,
+        "start": "2021-04-17T00:00:00.000",
+        "timeOfDay": null,
+        "workState": "new"
       }
     ],
     "week": [
       {
+        "category": {
+          "color": "",
+          "docPos": {
+            "length": 5,
+            "lineNum": 3,
+            "offset": 23
+          },
+          "name": "LeCat",
+          "priority": 0
+        },
+        "done": false,
+        "end": "2021-04-17T23:59:59.999",
+        "endsInRange": true,
         "name": "has now children/child now",
-        "start": "2021-04-17T00:00:00.000",
-        "end": "2021-04-17T23:59:59.999",
-        "endsInRange": true,
-        "recurring": false,
-        "timeOfDay": null,
-        "priority": 0,
-        "category": {
-          "name": "LeCat",
-          "color": "",
-          "priority": 0,
-          "docPos": {
-            "lineNum": 3,
-            "offset": 23,
-            "length": 5
-          }
-        },
-        "done": false,
-        "workState": "new",
         "originDocPos": {
+          "length": 26,
           "lineNum": 8,
-          "offset": 86,
-          "length": 26
-        }
+          "offset": 86
+        },
+        "priority": 0,
+        "recurring": false,
+        "start": "2021-04-17T00:00:00.000",
+        "timeOfDay": null,
+        "workState": "new"
       },
       {
-        "name": "has now children/has sub now children/sub child now",
-        "start": "2021-04-12T00:00:00.000",
-        "end": "2021-04-17T23:59:59.999",
-        "endsInRange": true,
-        "recurring": false,
-        "timeOfDay": null,
-        "priority": 0,
         "category": {
-          "name": "LeCat",
           "color": "",
-          "priority": 0,
           "docPos": {
+            "length": 5,
             "lineNum": 3,
-            "offset": 23,
-            "length": 5
-          }
+            "offset": 23
+          },
+          "name": "LeCat",
+          "priority": 0
         },
         "done": false,
-        "workState": "new",
+        "end": "2021-04-17T23:59:59.999",
+        "endsInRange": true,
+        "name": "has now children/has sub now children/sub child now",
         "originDocPos": {
+          "length": 35,
           "lineNum": 10,
-          "offset": 141,
-          "length": 35
-        }
+          "offset": 141
+        },
+        "priority": 0,
+        "recurring": false,
+        "start": "2021-04-12T00:00:00.000",
+        "timeOfDay": null,
+        "workState": "new"
       },
       {
+        "category": {
+          "color": "red",
+          "docPos": {
+            "length": 11,
+            "lineNum": 13,
+            "offset": 193
+          },
+          "name": "LeDog",
+          "priority": 0
+        },
+        "done": false,
+        "end": "2021-04-17T23:59:59.999",
+        "endsInRange": true,
         "name": "is now and has now children",
-        "start": "2021-04-17T00:00:00.000",
-        "end": "2021-04-17T23:59:59.999",
-        "endsInRange": true,
-        "recurring": false,
-        "timeOfDay": null,
-        "priority": 0,
-        "category": {
-          "name": "LeDog",
-          "color": "red",
-          "priority": 0,
-          "docPos": {
-            "lineNum": 13,
-            "offset": 193,
-            "length": 11
-          }
-        },
-        "done": false,
-        "workState": "new",
         "originDocPos": {
+          "length": 40,
           "lineNum": 16,
-          "offset": 221,
-          "length": 40
-        }
+          "offset": 221
+        },
+        "priority": 0,
+        "recurring": false,
+        "start": "2021-04-17T00:00:00.000",
+        "timeOfDay": null,
+        "workState": "new"
       },
       {
-        "name": "is now and has now children/child now",
-        "start": "2021-04-17T00:00:00.000",
+        "category": {
+          "color": "red",
+          "docPos": {
+            "length": 11,
+            "lineNum": 13,
+            "offset": 193
+          },
+          "name": "LeDog",
+          "priority": 0
+        },
+        "done": false,
         "end": "2021-04-17T23:59:59.999",
         "endsInRange": true,
-        "recurring": false,
-        "timeOfDay": null,
-        "priority": 0,
-        "category": {
-          "name": "LeDog",
-          "color": "red",
-          "priority": 0,
-          "docPos": {
-            "lineNum": 13,
-            "offset": 193,
-            "length": 11
-          }
-        },
-        "done": false,
-        "workState": "new",
+        "name": "is now and has now children/child now",
         "originDocPos": {
+          "length": 26,
           "lineNum": 17,
-          "offset": 262,
-          "length": 26
-        }
-      }
-    ],
-    "overdue": [
-      {
-        "name": "has overdue children/overdue child",
-        "start": "2020-04-17T00:00:00.000",
-        "end": "2020-11-09T23:59:59.999",
-        "endsInRange": true,
-        "recurring": false,
-        "timeOfDay": null,
-        "priority": 0,
-        "category": {
-          "name": "LeDog",
-          "color": "red",
-          "priority": 0,
-          "docPos": {
-            "lineNum": 13,
-            "offset": 193,
-            "length": 11
-          }
+          "offset": 262
         },
-        "done": false,
-        "workState": "new",
-        "originDocPos": {
-          "lineNum": 23,
-          "offset": 357,
-          "length": 31
-        }
-      },
-      {
-        "name": "overdue",
-        "start": "2021-03-10T00:00:00.000",
-        "end": "2021-03-10T23:59:59.999",
-        "endsInRange": true,
-        "recurring": false,
-        "timeOfDay": null,
         "priority": 0,
-        "category": {
-          "name": "LeDog",
-          "color": "red",
-          "priority": 0,
-          "docPos": {
-            "lineNum": 13,
-            "offset": 193,
-            "length": 11
-          }
-        },
-        "done": false,
-        "workState": "new",
-        "originDocPos": {
-          "lineNum": 20,
-          "offset": 311,
-          "length": 20
-        }
-      }
-    ],
-    "calendar": [
-      {
-        "title": "has now children/child now",
-        "start": "2021-04-17",
-        "end": "2021-04-18",
-        "color": ""
-      },
-      {
-        "title": "has now children/has sub now children/sub child now",
-        "start": "2021-04-12",
-        "end": "2021-04-18",
-        "color": ""
-      },
-      {
-        "title": "is now and has now children",
-        "start": "2021-04-17",
-        "end": "2021-04-18",
-        "color": "red"
-      },
-      {
-        "title": "is now and has now children/child now",
-        "start": "2021-04-17",
-        "end": "2021-04-18",
-        "color": "red"
+        "recurring": false,
+        "start": "2021-04-17T00:00:00.000",
+        "timeOfDay": null,
+        "workState": "new"
       }
     ]
   }

@@ -14,9 +14,12 @@ COMMONPLACE_URL = "http://127.0.0.1:5000"
 COMMONPLACE_JS_URL = "http://127.0.0.1:3000"
 
 
-def request_parse(content, target="commonplace_js"):
+def request_parse(content, target="commonplace_js", resolve_file_references=False):
+    # pylint: disable-next=line-too-long
+    url = f"{get_url(target)}/parse?fixed_time=2022-05-22&localTime=true&resolveFileReferences={'true' if resolve_file_references else 'false'}&fileReferenceBaseDir={TESTDATA_DIR}"
+    print(url)
     resp = requests.post(
-        f"{get_url(target)}/parse?fixed_time=2022-05-22&localTime=true",
+        url,
         data=base64.b64encode(content.encode("utf8")),
         headers={"Content-Type": "application/text"},
     )
@@ -78,7 +81,7 @@ def request_outline(content, format_type="todo", target="commonplace_js"):
 
 def request_preview(content, target="commonplace_js", fixed_time="2021-04-17"):
     resp = requests.post(
-        f"{get_url(target)}/preview?fixed_time={fixed_time}&localTime=true",
+        f"{get_url(target)}/preview?fixed_time={fixed_time}&localTime=true&fileReferenceBaseDir={TESTDATA_DIR}",
         data=base64.b64encode(content.encode("utf8")),
         headers={"Content-Type": "application/text"},
     )
@@ -92,6 +95,10 @@ def request_clean(target="commonplace_js"):
 
 def request_trash(fixed_time="2022-06-05", target="commonplace_js"):
     requests.post(f"{get_url(target)}/trash?fixed_time={fixed_time}")
+
+
+def request_move_to_file_reference(line_num, target="commonplace_js"):
+    requests.post(f"{get_url(target)}/moveToFileReference?lineNum={line_num}")
 
 
 def get_url(target):
@@ -199,6 +206,21 @@ def parse_dmy(dmy_str):
 
 def format_ymd(date: datetime) -> str:
     return date.strftime("%Y-%m-%d")
+
+
+def normalize_result(data):
+    normalized = json.dumps(data, indent=2, sort_keys=True)
+    normalized = remove_timezone_offset(normalized)
+    normalized = remove_test_dir_path(normalized)
+    return normalized
+
+
+def remove_timezone_offset(result):
+    return re.sub(r"\+\d{2}:\d{2}", "", result)
+
+
+def remove_test_dir_path(result: str):
+    return result.replace(TESTDATA_DIR, "testdata")
 
 
 class EnhancedJSONEncoder(json.JSONEncoder):

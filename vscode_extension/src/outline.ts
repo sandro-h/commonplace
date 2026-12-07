@@ -13,7 +13,7 @@ class CommonplaceSymbolProvider implements vscode.DocumentSymbolProvider {
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     async provideDocumentSymbols(document: vscode.TextDocument, _token: vscode.CancellationToken): Promise<vscode.DocumentSymbol[] | null> {
         try {
-            const outline = await requestOutline(document)
+            const outline = await requestOutline(document, false)
             return outline.map(o => new vscode.DocumentSymbol(
                 o.name, o.detail,
                 vscode.SymbolKind.Event,

@@ -3,7 +3,7 @@
  */
 import {
     cleanDoneMoments, createParseConfig, DeleteEdit, Edit, EditType, EOF_OFFSET, foldTodos, FormatStyle, formatTodos, InsertEdit, Outline, outlineTodos,
-    parseMomentsString, TODO_FORMAT, trashDoneMoments, TRASH_FORMAT, backup, previewMoments
+    parseMomentsString, TODO_FORMAT, trashDoneMoments, TRASH_FORMAT, backup, previewMoments, resolveFileReferences, walkMoments, moveToFileReference, normalizeForFilename
 } from '@commonplace/lib'
 import * as vscode from 'vscode'
 import * as path from 'path'
@@ -37,7 +37,7 @@ export async function trashTodos(document: vscode.TextDocument): Promise<void> {
 
     const [todoEdits, trashEdits] = trashDoneMoments(document.getText())
     const todoWorkspaceEdit = toTodoWorkspaceEdit(todoEdits, document)
-    const trashWorkspaceEdit = toTrashWorkspaceEdits(trashEdits, trashFileUri)
+    const trashWorkspaceEdit = toNewFileWorkspaceEdits(trashEdits, trashFileUri)
 
     await Promise.all([
         vscode.workspace.applyEdit(trashWorkspaceEdit),
@@ -49,6 +49,44 @@ export async function trashTodos(document: vscode.TextDocument): Promise<void> {
         trashDoc?.save(),
         document.save()
     ])
+}
+
+export async function moveMomentToFileReference(document: vscode.TextDocument): Promise<vscode.Uri | null> {
+    const editor = vscode.window.activeTextEditor
+    const cursorLine = editor?.selection.active.line
+    if (!cursorLine) {
+        return null;
+    }
+
+    const todos = await requestTodos(document, false)
+    const moment = todos.moments.find(m => m.docPos.lineNum === cursorLine)
+    if (!moment) {
+        return null;
+    }
+    const fileRefName = 'todo-' + normalizeForFilename(moment.name) + '.txt'
+    const fileRefUri = vscode.Uri.joinPath(document.uri, '..', fileRefName)
+
+    const [todoEdits, fileRefEdits] = moveToFileReference(document.getText(), cursorLine, fileRefName)
+
+    if (todoEdits.length === 0 && fileRefEdits.length === 0) {
+        return null;
+    }
+
+    const todoWorkspaceEdit = toTodoWorkspaceEdit(todoEdits, document)
+    const fileRefWorkspaceEdit = toNewFileWorkspaceEdits(fileRefEdits, fileRefUri)
+
+    await Promise.all([
+        vscode.workspace.applyEdit(fileRefWorkspaceEdit),
+        vscode.workspace.applyEdit(todoWorkspaceEdit)
+    ])
+
+    const fileRefDoc = vscode.workspace.textDocuments.find(doc => doc.uri.toString() === fileRefUri.toString())
+    await Promise.all([
+        fileRefDoc?.save(),
+        document.save()
+    ])
+
+    return fileRefUri
 }
 
 function toTodoWorkspaceEdit(edits: Edit[], document: vscode.TextDocument): vscode.WorkspaceEdit {
@@ -68,17 +106,17 @@ function toTodoWorkspaceEdit(edits: Edit[], document: vscode.TextDocument): vsco
     return workspaceEdit
 }
 
-function toTrashWorkspaceEdits(edits: Edit[], uri: vscode.Uri): vscode.WorkspaceEdit {
+function toNewFileWorkspaceEdits(edits: Edit[], uri: vscode.Uri): vscode.WorkspaceEdit {
     const workspaceEdit = new vscode.WorkspaceEdit()
     workspaceEdit.createFile(uri, { ignoreIfExists: true })
 
     edits.forEach(edit => {
         if (edit.type !== EditType.INSERT) {
-            throw Error('Can only apply insert edits in trash file')
+            throw Error('Can only apply insert edits in new file')
         }
         const insertEdit = edit as InsertEdit
         if (insertEdit.offset !== EOF_OFFSET) {
-            throw Error('Can only insert edits with EOF_OFFSET in trash file')
+            throw Error('Can only insert edits with EOF_OFFSET in new file')
         }
         workspaceEdit.insert(uri, new vscode.Position(Number.MAX_VALUE, Number.MAX_VALUE), insertEdit.content)
     })
@@ -121,9 +159,12 @@ interface CacheEntry {
 const cache: Record<string, CacheEntry> = {}
 const debounceMillis = 250
 
-async function fetchAll(doc: vscode.TextDocument): Promise<AllData> {
+async function fetchAll(doc: vscode.TextDocument, force: boolean): Promise<AllData> {
     const docVersion = doc.version
     const docUri = doc.uri.toString()
+    if (force) {
+        delete cache[docUri]
+    }
 
     // 1) If another callback is already fetching for this doc version (or newer), wait for that result:
     let entry = cache[docUri]
@@ -160,21 +201,30 @@ async function fetchAll(doc: vscode.TextDocument): Promise<AllData> {
 }
 
 async function doFetchAll(doc: vscode.TextDocument): Promise<AllData> {
-    const todos = parseMomentsString(doc.getText(), createParseConfig())
+    const parseCfg = createParseConfig()
+    const todos = parseMomentsString(doc.getText(), parseCfg)
+    for (const mom of walkMoments(todos.moments)) {
+        mom.originFile = doc.uri.fsPath
+    }
+
+    const resolveCfg = { fileReferenceBaseDir: path.dirname(doc.uri.fsPath) }
+    const todosWithResolvedRefs = structuredClone(todos);
+    resolveFileReferences(todosWithResolvedRefs.moments, resolveCfg, parseCfg);
+
     const formatType = doc.languageId === trashLangId ? TRASH_FORMAT : TODO_FORMAT
     return {
         todos,
         format: formatTodos(todos, doc.getText(), formatType),
         fold: foldTodos(todos),
         outline: outlineTodos(todos, doc.getText(), formatType),
-        preview: previewMoments(todos)
+        preview: previewMoments(todosWithResolvedRefs)
     }
 }
 
-function makeCachedGetter<T>(key: keyof AllData): (document: vscode.TextDocument) => Promise<T> {
-    return async (document: vscode.TextDocument) => {
+function makeCachedGetter<T>(key: keyof AllData): (document: vscode.TextDocument, force: boolean) => Promise<T> {
+    return async (document: vscode.TextDocument, force: boolean = false) => {
         const docVersion = document.version
-        const res = await fetchAll(document)
+        const res = await fetchAll(document, force)
         if (document.version > docVersion) {
             // Don't use result if a new doc version was created already, otherwise we run into
             // race conditions where it may use the result of an older doc version.

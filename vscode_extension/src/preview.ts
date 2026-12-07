@@ -100,9 +100,28 @@ class CommonplacePreviewPanel {
         this._panel.webview.onDidReceiveMessage(
             message => {
                 if (message.command === 'jumpToLine') {
-                    const pos = new vscode.Position(message.line, 0)
-                    this._editor.selections = [new vscode.Selection(pos, pos)]
-                    this._editor.revealRange(new vscode.Range(pos, pos), vscode.TextEditorRevealType.AtTop)
+                    vscode.workspace.openTextDocument(vscode.Uri.file(message.file))
+                        .then(document =>
+                            vscode.window.showTextDocument(document, {
+                                viewColumn: this._editor.viewColumn,
+                                preserveFocus: false
+                            })
+                        )
+                        .then(editor => {
+                            const pos = new vscode.Position(message.line, 0)
+                            editor.selection = new vscode.Selection(pos, pos)
+                            editor.revealRange(
+                                new vscode.Range(pos, pos),
+                                vscode.TextEditorRevealType.AtTop
+                            )
+                        })
+                        .then(undefined, error => {
+                            vscode.window.showErrorMessage(`Could not open file: ${error}`)
+                        })
+
+                }
+                else if (message.command === 'refresh') {
+                    this.updatePreview(true);
                 }
             },
             null,
@@ -119,9 +138,9 @@ class CommonplacePreviewPanel {
             this._disposables)
     }
 
-    public async updatePreview() {
+    public async updatePreview(force: boolean = false) {
         try {
-            const previewResp = await requestPreview(this._editor.document)
+            const previewResp = await requestPreview(this._editor.document, force)
             this._panel.webview.postMessage({ command: 'update', preview: previewResp })
         }
         catch {
@@ -184,6 +203,7 @@ class CommonplacePreviewPanel {
         <title>Commonplace Preview</title>
       </head>
       <body>
+        <div id="refresh-btn">&#10227;</div>
         <div id="calendar"></div>
 
         <table class="due-table">

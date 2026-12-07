@@ -10,6 +10,7 @@ const MOM_STYLE = 'mom'
 const COM_STYLE = 'com'
 const DATE_STYLE = 'date'
 const TIME_STYLE = 'time'
+const FILE_REF_STYLE = 'fileRef'
 const DONE_SUFFIX = '.done'
 const PRIORITY_SUFFIX = '.priority'
 const UNTIL_SUFFIX = '.until'
@@ -61,6 +62,7 @@ function formatMoment(state: FormatState, mom: Moment, parentDone = false) {
     }
     else {
         formatDates(state, mom)
+        formatFileReferences(state, mom)
     }
 
     mom.subMoments.forEach(sub => formatMoment(state, sub, done))
@@ -91,6 +93,10 @@ function formatTrashMoment(state: FormatState, mom: Moment) {
     addFormatLine(state, MOM_STYLE, mom.docPos)
     formatDates(state, mom)
     mom.subMoments.forEach(sub => formatTrashMoment(state, sub))
+}
+
+function formatFileReferences(state: FormatState, mom: Moment) {
+    mom.fileReferences.forEach(fileRef => addFormatLine(state, FILE_REF_STYLE, fileRef.docPos))
 }
 
 function formatDates(state: FormatState, mom: Moment) {

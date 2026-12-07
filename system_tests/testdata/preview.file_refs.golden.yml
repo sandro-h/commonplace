@@ -1,0 +1,102 @@
+input:
+  todo_file: test_ref_todo.txt
+output: |-
+  {
+    "calendar": [
+      {
+        "color": null,
+        "end": "2021-04-18",
+        "start": "2021-04-17",
+        "title": "foo bar/foo sub todo1/more"
+      },
+      {
+        "color": null,
+        "end": "2021-04-19",
+        "start": "2021-04-18",
+        "title": "foo bar/foo sub todo2"
+      }
+    ],
+    "overdue": [],
+    "overview": {
+      "categories": [
+        {
+          "moments": [
+            {
+              "docPos": {
+                "length": 31,
+                "lineNum": 0,
+                "offset": 0
+              },
+              "name": "foo bar",
+              "workState": "new"
+            },
+            {
+              "docPos": {
+                "length": 29,
+                "lineNum": 1,
+                "offset": 32
+              },
+              "name": "fizz",
+              "workState": "new"
+            }
+          ],
+          "name": "_none"
+        }
+      ]
+    },
+    "today": [
+      {
+        "done": false,
+        "end": "2021-04-17T23:59:59.999",
+        "endsInRange": true,
+        "name": "foo bar/foo sub todo1/more",
+        "originDocPos": {
+          "length": 21,
+          "lineNum": 2,
+          "offset": 30
+        },
+        "originFile": "testdata/test_other_todo.txt",
+        "priority": 0,
+        "recurring": false,
+        "start": "2021-04-17T00:00:00.000",
+        "timeOfDay": null,
+        "workState": "new"
+      }
+    ],
+    "week": [
+      {
+        "done": false,
+        "end": "2021-04-17T23:59:59.999",
+        "endsInRange": true,
+        "name": "foo bar/foo sub todo1/more",
+        "originDocPos": {
+          "length": 21,
+          "lineNum": 2,
+          "offset": 30
+        },
+        "originFile": "testdata/test_other_todo.txt",
+        "priority": 0,
+        "recurring": false,
+        "start": "2021-04-17T00:00:00.000",
+        "timeOfDay": null,
+        "workState": "new"
+      },
+      {
+        "done": false,
+        "end": "2021-04-18T23:59:59.999",
+        "endsInRange": true,
+        "name": "foo bar/foo sub todo2",
+        "originDocPos": {
+          "length": 26,
+          "lineNum": 4,
+          "offset": 53
+        },
+        "originFile": "testdata/test_other_todo.txt",
+        "priority": 0,
+        "recurring": false,
+        "start": "2021-04-18T00:00:00.000",
+        "timeOfDay": null,
+        "workState": "new"
+      }
+    ]
+  }

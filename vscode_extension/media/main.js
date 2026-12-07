@@ -22,6 +22,8 @@
         height: 150
     });
 
+    $('#refresh-btn').click(() => refresh());
+
     // Handle messages sent from the extension to the webview
     window.addEventListener('message', event => {
         const message = event.data; // The json data that the extension sent
@@ -44,7 +46,7 @@
             if (showEndDate) {
                 text += ` (${formatDate(m.end)})`;
             }
-            return createMomentCell(text, m.originDocPos.lineNum).addClass(listEleClassName);
+            return createMomentCell(text, m.originFile, m.originDocPos.lineNum).addClass(listEleClassName);
         });
     }
 
@@ -76,7 +78,7 @@
 
         cat.moments.forEach(m => {
             const col = cols[m.workState];
-            col.ele.append(createMomentCell(m.name, m.docPos.lineNum));
+            col.ele.append(createMomentCell(m.name, m.originFile, m.docPos.lineNum));
         });
         const body = $('<tr/>').append($.map(cols, c => c.ele));
 
@@ -86,18 +88,22 @@
         return div.append(table);
     }
 
-    function createMomentCell(text, line) {
+    function createMomentCell(text, file, line) {
         return $('<div class="moment-cell"/>')
             .prop('title', text)
             .text(text)
-            .click(() => jumpToLine(line));
+            .click(() => jumpToLine(file, line));
     }
 
     function formatDate(dtString) {
         return new Date(dtString).toLocaleDateString();
     }
 
-    function jumpToLine(line) {
-        vscode.postMessage({ command: 'jumpToLine', line: line });
+    function jumpToLine(file, line) {
+        vscode.postMessage({ command: 'jumpToLine', file: file, line: line });
+    }
+
+    function refresh() {
+        vscode.postMessage({ command: 'refresh' });
     }
 }());

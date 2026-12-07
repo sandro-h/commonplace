@@ -1,6 +1,7 @@
 import {
     parseMomentsString, inLocalTimezone, generateInstances, isoTimezoneOffset, formatTodos, createParseConfig,
-    TODO_FORMAT, foldTodos, outlineTodos, cleanDoneMoments, trashDoneMoments, EditType, InsertEdit, DeleteEdit, Edit, EOF_OFFSET, previewMoments
+    TODO_FORMAT, foldTodos, outlineTodos, cleanDoneMoments, trashDoneMoments, EditType, InsertEdit, DeleteEdit, Edit, EOF_OFFSET, previewMoments,
+    resolveFileReferences, moveToFileReference
 } from '@commonplace/lib'
 import express from 'express'
 import { format, parse } from 'date-fns'
@@ -36,7 +37,14 @@ app.post('/parse', (req, res) => {
             cfg.fixedTime = parse((req.query.fixedTime ?? req.query.fixed_time) as string, 'yyyy-MM-dd', new Date())
         }
 
+        console.log('Parse requested', cfg);
+
         const todos = parseMomentsString(body, cfg)
+
+        if (req.query.resolveFileReferences === "true") {
+            const baseDir = req.query.fileReferenceBaseDir?.toString() || '.';
+            resolveFileReferences(todos.moments, { fileReferenceBaseDir: baseDir }, cfg);
+        }
 
         res.send(JSON.stringify(todos, req.query.localTime ? useLocalTimezoneDates : undefined))
     }
@@ -141,6 +149,8 @@ app.post('/preview', (req, res) => {
         }
 
         const todos = parseMomentsString(body, cfg)
+        const baseDir = req.query.fileReferenceBaseDir?.toString() || '.';
+        resolveFileReferences(todos.moments, { fileReferenceBaseDir: baseDir }, cfg);
         const preview = previewMoments(todos, cfg.fixedTime)
         res.send(JSON.stringify(preview, req.query.localTime ? useLocalTimezoneDates : undefined))
     }
@@ -193,6 +203,31 @@ app.post('/trash', (req, res) => {
     }
 })
 
+app.post('/moveToFileReference', (req, res) => {
+    try {
+        const cfg = createParseConfig()
+        const lineNum = parseInt(req.query.lineNum as string)
+
+        const testTodoDir = getTestTodoDir()
+        const todoFile = path.join(testTodoDir, 'todo.txt')
+        const fileRefFile = path.join(testTodoDir, 'todo-ref.txt')
+        const content = fs.readFileSync(todoFile).toString()
+        const [todoEdits, fileRefEdits] = moveToFileReference(content, lineNum, 'todo-ref.txt', cfg)
+
+        const updatedTodo = applyEdits(content, todoEdits)
+        const updatedFileRefFile = applyEdits('', fileRefEdits)
+
+        fs.writeFileSync(todoFile, updatedTodo)
+        fs.writeFileSync(fileRefFile, updatedFileRefFile)
+
+        res.sendStatus(200)
+    }
+    catch (e) {
+        console.error('could not instantiate', e)
+        res.json({})
+    }
+})
+
 function getTestTodoDir() {
     return path.join(process.platform === 'win32' ? 'c:/temp' : '/tmp', 'commonplace_system_test')
 }
@@ -223,5 +258,5 @@ function applyEdits(content: string, edits: Edit[]): string {
 }
 
 app.listen(port, () => {
-    console.log(`Example app listening on port ${port}`)
+    console.log(`Test server listening on port ${port}`)
 })
