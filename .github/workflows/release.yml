@@ -36,4 +36,4 @@ jobs:
       - name: Release
         uses: softprops/action-gh-release@v3
         with:
-          files: commonplace-${{ steps.print_version.outputs.version }}.vsix
+          files: vscode_extension/commonplace-${{ steps.print_version.outputs.version }}.vsix
