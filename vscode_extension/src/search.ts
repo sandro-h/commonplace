@@ -13,7 +13,7 @@ export async function showSearchPick() {
         return
     }
 
-    const todos = await requestTodos(doc)
+    const todos = await requestTodos(doc, false)
     const quickPickEntries: Item[] = todos.moments.map(m => {
         const start = m.docPos.lineNum
         const end = getBottomLine(m)

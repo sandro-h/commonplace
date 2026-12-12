@@ -29,6 +29,7 @@ function compileTopLevelMoments(todos: Todos) {
             category.moments.push({
                 name: m.name,
                 workState: m.workState,
+                originFile: m.originFile,
                 docPos: m.docPos
             })
         })

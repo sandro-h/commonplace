@@ -1,10 +1,7 @@
-import json
 import os
 
 import pytest
-from system_tests.parse_sys_test import remove_timezone_offset
-
-from system_tests.sys_test_util import TESTDATA_DIR, request_preview
+from system_tests.sys_test_util import TESTDATA_DIR, normalize_result, request_preview
 
 
 @pytest.mark.golden_test("testdata/preview.*.golden.yml")
@@ -18,4 +15,4 @@ def test_preview(golden):
     fmt = request_preview(todo)
 
     # Then
-    assert remove_timezone_offset(json.dumps(fmt, indent=2)) == golden.out["output"]
+    assert normalize_result(fmt) == golden.out["output"]

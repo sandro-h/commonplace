@@ -5,6 +5,8 @@ const cal = fs.readFileSync(`${__dirname}/../../vscode_extension/cal.png`).toStr
 const calImg = `<img src="data:image/png;base64,${cal}">`
 const time = fs.readFileSync(`${__dirname}/../../vscode_extension/time.png`).toString('base64')
 const timeImg = `<img src="data:image/png;base64,${time}">`
+const ref = fs.readFileSync(`${__dirname}/../../vscode_extension/ref.png`).toString('base64')
+const refImg = `<img src="data:image/png;base64,${ref}">`
 
 const samples = [
     'category',
@@ -70,7 +72,10 @@ const samples = [
     'important',
     `<strong><span style="border:solid 1px red; padding: 2px">[] pick up from airport!</span>
 
-    <span style="border:solid 1px red; padding: 2px">[] even more important!!</span><strong>`
+    <span style="border:solid 1px red; padding: 2px">[] even more important!!</span><strong>`,
+
+    'file_references',
+    `<strong>[] big task @big_task.txt${refImg}</strong>`
 ]
 
 async function pic(page, name, content) {

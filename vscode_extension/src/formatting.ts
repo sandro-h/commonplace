@@ -70,6 +70,13 @@ function initFormats(context: vscode.ExtensionContext): Record<string, FormatDef
             }),
             hoverMessage: 'Time'
         },
+        fileRef: {
+            dec: vscode.window.createTextEditorDecorationType({
+                after: {
+                    contentIconPath: context.asAbsolutePath('ref.png')
+                }
+            })
+        },
         id: {
             dec: vscode.window.createTextEditorDecorationType({
                 color: '#3f679a'
@@ -169,7 +176,7 @@ export function activate(context: vscode.ExtensionContext) {
     async function updateDecorations() {
         if (!activeEditor) return
 
-        requestFormat(activeEditor.document)
+        requestFormat(activeEditor.document, false)
             .then(styles => {
                 const fmts = applyFormatting(styles, formats, activeEditor!.document)
                 for (const key in fmts) {
